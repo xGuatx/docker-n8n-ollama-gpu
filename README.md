@@ -11,9 +11,9 @@ n8n workflow automation platform with Ollama LLM on the same Docker network with
 ## Prerequisites
 
 - Docker and Docker Compose
-- NVIDIA GPU with Docker GPU support (nvidia-docker2)
+- NVIDIA GPU with Docker GPU support (NVIDIA Container Toolkit)
 - Cloudflare account with tunnel configured
-- Ollama Docker image built as `ollama-docker:v2`
+- Optional: your own Ollama image, set with `OLLAMA_IMAGE` in `.env` (default: `ollama/ollama:latest`)
 
 ## Setup
 
@@ -49,13 +49,13 @@ n8n workflow automation platform with Ollama LLM on the same Docker network with
 
 ## Network Architecture
 
-All services run on the same `n8n` bridge network, allowing n8n workflows to communicate with Ollama directly using the container name as hostname.
+All services run on the same `n8n` bridge network, allowing n8n workflows to communicate with Ollama directly using the service name as hostname (`http://ollama:11434`).
 
 ## Troubleshooting
 
 **GPU not detected:**
 ```bash
-docker run --rm --gpus all nvidia/cuda:11.0-base nvidia-smi
+docker run --rm --gpus all nvidia/cuda:12.3.1-base-ubuntu20.04 nvidia-smi
 ```
 
 **n8n not accessible:**

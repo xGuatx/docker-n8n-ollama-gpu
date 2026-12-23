@@ -14,9 +14,11 @@ services:
       - N8N_RUNNERS_ENABLED=true
 
   ollama:
-    image: ollama-docker:v2
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
     networks:
       - n8n
+    volumes:
+      - ollama_data:/root/.ollama
     deploy:
       resources:
         reservations:
@@ -40,4 +42,5 @@ networks:
 
 volumes:
   n8n_data:
+  ollama_data:
 
